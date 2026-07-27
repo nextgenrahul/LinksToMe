@@ -25,7 +25,7 @@ export const bootstrapAuth = createAsyncThunk<
 
     const accessToken = refreshRes.data.accessToken;
 
-    setAccessToken(accessToken);
+    setAccessToken(accessToken); 
 
     const meRes = await apiClient.get<{ user: AuthUser }>("/auth/me");
 
