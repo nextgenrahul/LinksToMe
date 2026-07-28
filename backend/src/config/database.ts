@@ -27,7 +27,7 @@ class Database {
       connectionTimeoutMillis: 2_000,
     };
   }
-
+ 
   public async init(): Promise<Pool> {
     if (this.pool) return this.pool;
 

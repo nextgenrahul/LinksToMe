@@ -12,4 +12,5 @@ export class AchievementController {
     check = (req : Request, res : Response) => {
         return res.json({message : "Working Bro"});
     }
+    
 }
