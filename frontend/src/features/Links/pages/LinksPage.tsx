@@ -1,6 +1,5 @@
-import React, { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
 import { getMyLinksApi, createLinkApi, deleteLinkApi } from "../api/links.api";
 import type { AddLinkModalProps, LinkCardProp, UserLink } from "../types";
 import { PATHS } from "@/constants/paths";
@@ -68,25 +67,19 @@ export function AddLinkModal({ onClose, onAdded }: AddLinkModalProps) {
     setErr("");
 
     try {
-      // Form Data preparation to handle text streams alongside physical binary images
-      const formData = new FormData();
-      formData.append("title", label.trim() || "Untitled Link");
-      formData.append("url", url.trim());
-      formData.append("imageMode", imageMode);
-      
-      if (imageMode === "custom" && imageFile) {
-        formData.append("icon", imageFile);
-      }
+      const createdLink = await createLinkApi({
+        label: label.trim() || undefined,
+        url: url.trim(),
+      });
 
-      // Replace with your active custom thunk call or direct Axios client connection
-      // const res = await apiClient.post("/links", formData, { headers: { 'Content-Type': 'multipart/form-data' } });
-      
-      // Simulating action behavior for demonstration
-      // onAdded(res.data.data);
-       
+      onAdded(createdLink);
       onClose();
-    } catch (error: any) {
-      setErr(error?.response?.data?.message || "Failed to preserve digital asset. Ensure URL validity.");
+    } catch (error: unknown) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Failed to preserve digital asset. Ensure URL validity.";
+      setErr(message);
     } finally {
       setSaving(false);
     }

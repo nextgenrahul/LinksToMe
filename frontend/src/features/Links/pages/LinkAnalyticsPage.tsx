@@ -68,8 +68,8 @@ export default function LinkAnalyticsPage() {
       try {
         const result = await getLinkAnalyticsApi(id, token);
         setData(result);
-      } catch (e: any) {
-        setError(e?.message ?? "Something went wrong");
+      } catch (error: unknown) {
+        setError(error instanceof Error ? error.message : "Something went wrong");
       } finally {
         setLoading(false);
       }

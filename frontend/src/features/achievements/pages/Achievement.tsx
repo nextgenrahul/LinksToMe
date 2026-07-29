@@ -1,4 +1,3 @@
-import React from "react";
 import AchievementCard from "../components/AchievementCard";
 
 const Achievement = () => {

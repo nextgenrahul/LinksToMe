@@ -3,6 +3,11 @@
     "baseUrl": ".",
     "paths": {
       "@linkstome/shared": ["shared/schemas"]
-    }
+    },
+    "module": "ESNext",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "moduleResolution": "bundler"
   }
 }

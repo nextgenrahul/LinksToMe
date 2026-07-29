@@ -1,12 +1,9 @@
 // src/features/auth/hooks/useLogin.ts
 import { useState, type FormEvent } from "react";
-import { useDispatch } from "react-redux";
-import { loginApi } from "../api/login.api";
-import { setAuth, setLoading } from "../store/authSlice";
 import { useNavigate } from "react-router-dom";
+import { loginApi } from "../api/login.api";
 
 export function useLogin() {
-  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -15,16 +12,11 @@ export function useLogin() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     try {
-      dispatch(setLoading(true));
+      await loginApi({ email, password });
 
-      const res = await loginApi({ email, password });
-
-      dispatch(setAuth(res));
       navigate("/", { replace: true });
     } catch (error) {
       alert((error as Error).message);
-    } finally {
-      dispatch(setLoading(false));
     }
   }
 
